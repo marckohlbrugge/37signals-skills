@@ -1,9 +1,11 @@
 ---
 name: design-color-on-color
-description: "How to color a border, ring, outline, divider, hover state, secondary text or icon that sits on a solid, known background color: derive a lighter or darker shade of that same color instead of mixing in black or white or using black/white with opacity. Use whenever writing or reviewing color-mix(... black/white ...), rgb(0 0 0 / x), rgba(255,255,255,x), bg-black/5, text-white/60, border-white/10 or opacity on text, when styling tinted pills, badges, tags, chips or cards, when something looks gray, muddy or washed out, or when a ring or fringe looks wrong in dark mode."
+description: "Polish: apply in a polish or review pass on existing UI, not while first designing a page; a first build only needs the basics right. How to color a border, ring, outline, divider, hover state, secondary text or icon that sits on a solid, known background color: derive a lighter or darker shade of that same color instead of mixing in black or white or using black/white with opacity. Use whenever writing or reviewing color-mix(... black/white ...), rgb(0 0 0 / x), rgba(255,255,255,x), bg-black/5, text-white/60, border-white/10 or opacity on text, when styling tinted pills, badges, tags, chips or cards, when something looks gray, muddy or washed out, or when a ring or fringe looks wrong in dark mode."
 ---
 
 # Color on color
+
+**When:** polish. A first build can use the repo's existing color tokens; apply this in a polish or review pass, or whenever a tinted element looks gray or muddy.
 
 When you know the color behind an element, shade that color. Don't blend toward black or white, and don't use black or white with transparency.
 

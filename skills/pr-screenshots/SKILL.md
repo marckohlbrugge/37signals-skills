@@ -8,7 +8,7 @@ description: >-
   such work, or when someone asks to see what something looks like.
 ---
 
-# Show screenshots
+# PR screenshots
 
 Reviewers often look at UI work from the PR alone, sometimes on a phone. Every change they can see gets screenshots in the PR description. You already take screenshots to check your own work; these are the same ones, cropped and posted.
 

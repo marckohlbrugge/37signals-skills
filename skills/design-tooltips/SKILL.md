@@ -1,9 +1,11 @@
 ---
 name: design-tooltips
-description: "When and how to use tooltips, and what a toggle's icon should show. Covers which controls get one, what goes in it (name, shortcut, extra detail), the two delays (labels wait, details show fast), the warm group that opens the next tooltip instantly, touch and accessibility, and whether an icon shows the current state or the action. Use when adding tooltips, icon-only buttons, keyboard shortcuts, a sidebar or panel toggle, or when tooltips feel slow, jumpy or missing."
+description: "Polish: apply in a polish or review pass on existing UI, not while first designing a page; a first build only needs the basics right. When and how to use tooltips, and what a toggle's icon should show. Covers which controls get one, what goes in it (name, shortcut, extra detail), the two delays (labels wait, details show fast), the warm group that opens the next tooltip instantly, touch and accessibility, and whether an icon shows the current state or the action. Use when polishing or reviewing tooltips, icon-only buttons, keyboard shortcuts, a sidebar or panel toggle, or when tooltips feel slow, jumpy or missing."
 ---
 
 # Tooltips
+
+**When:** polish. While first building, only give icon-only buttons an `aria-label` (and a plain `title` if there's no tooltip component yet). Delays, warm groups, shortcuts in tooltips and toggle-icon choices belong to a polish pass, on new or existing UI.
 
 Tooltips are what let an interface stay sparse. An icon can stand alone because hovering it once says what it is, and next time you just click. So put them on many things, as Linear does, not just a few. The rest of this skill is about making a lot of tooltips feel calm instead of noisy.
 
