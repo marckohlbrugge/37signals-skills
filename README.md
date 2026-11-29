@@ -1,59 +1,85 @@
-# 37signals Skills
+# Skills
 
-Agent skills and a reference guide that teach AI coding assistants to write Rails the 37signals way — extracted from Fizzy, Campfire, and 100+ of DHH's code reviews.
+Agent skills for Claude Code, Cursor, Codex and other agents: Rails, the 37signals way of writing Rails, and product design.
 
-> **Unofficial.** This is a community project based on 37signals' public code and discussions — not affiliated with or endorsed by 37signals.
+This repo started as **37signals-skills**: skills and a reference guide that teach AI coding assistants to write Rails the way 37signals does, extracted from Fizzy, Campfire, and 100+ of DHH's code reviews. That's all still here. It now also holds more general Rails skills and design skills. Install only the groups you want.
 
-Drop the skills into Claude Code or Cursor and your agent starts applying the same patterns 37signals uses: rich domain models over service objects, state as records, CRUD-everything routing, fixtures over factories, vanilla Rails over gems.
+> **Unofficial.** The 37signals skills and guide are a community project based on 37signals' public code and discussions, not affiliated with or endorsed by 37signals.
 
 ## The Skills
 
+### Rails
+
+General Rails practice. Started from 37signals' code, with the parts that are a matter of taste moved to the 37signals group.
+
 | Skill | What it covers | Invocation |
 |---|---|---|
-| [`rails-best-practices-core`](skills/rails-best-practices-core/SKILL.md) | Architecture, naming, modeling patterns, REST routing, authorization — the baseline for all Rails work | Automatic |
+| [`rails-best-practices-core`](skills/rails-best-practices-core/SKILL.md) | Architecture, naming, modeling, routing, review priorities: the baseline for all Rails work | Automatic |
 | [`rails-hotwire-realtime`](skills/rails-hotwire-realtime/SKILL.md) | Turbo Streams/Frames, morphing, Stimulus, ActionCable, presence, optimistic UI, web push | On demand |
 | [`rails-jobs`](skills/rails-jobs/SKILL.md) | Active Job design, `_later`/`_now` conventions, Solid Queue, recurring tasks, retry policy | On demand |
 | [`rails-migrations`](skills/rails-migrations/SKILL.md) | Safe schema changes, staged rollouts, script backfills, multi-DB/multi-adapter setups | On demand |
-| [`rails-security-multitenancy`](skills/rails-security-multitenancy/SKILL.md) | Path-based tenancy, Identity→Session→User auth, scoped lookups, SSRF, CSRF, rate limiting | On demand |
-| [`rails-testing`](skills/rails-testing/SKILL.md) | Minitest + fixtures, coverage budget, Turbo/broadcast assertions, multi-tenant test wiring | On demand |
+| [`rails-security-multitenancy`](skills/rails-security-multitenancy/SKILL.md) | Tenancy, Identity→Session→User auth, scoped lookups, SSRF, CSRF, rate limiting | On demand |
+| [`rails-testing`](skills/rails-testing/SKILL.md) | Test design, Turbo/broadcast assertions, multi-tenant test wiring, flaky and slow suites | On demand |
 | [`rails-webhooks`](skills/rails-webhooks/SKILL.md) | Outbox delivery, failure classification, delinquency circuit breakers, payload signing | On demand |
-| [`dhh`](skills/dhh/SKILL.md) | Review code like DHH would — direct, opinionated, allergic to over-engineering | `/dhh` |
 
-"On demand" skills are marked `disable-model-invocation: true` so they don't bloat every request — invoke them explicitly (e.g. as a slash command) or let the core skill point to them.
+### 37signals
+
+The opinions other Rails developers may disagree with: how 37signals and DHH write Rails.
+
+| Skill | What it covers | Invocation |
+|---|---|---|
+| [`37signals-style`](skills/37signals-style/SKILL.md) | Rich models over service objects, state as records, CRUD-only routing, no authorization or auth gems | Automatic |
+| [`37signals-testing`](skills/37signals-testing/SKILL.md) | Minitest + fixtures only, their coverage budget, fixture patterns | On demand |
+| [`dhh`](skills/dhh/SKILL.md) | Review code like DHH would: direct, opinionated, allergic to over-engineering | `/dhh` |
+
+### Design
+
+Product design judgment for building interfaces, many lessons drawn from how Linear's design team works. Each says whether it's **foundational** (decide while first building, expensive to change later) or **polish** (apply in a later pass).
+
+| Skill | What it covers | Invocation |
+|---|---|---|
+| [`design-product-opinions`](skills/design-product-opinions/SKILL.md) | Encode an opinion about how the product should be used: friction as steering, input sizes, tone | Automatic |
+| [`design-instant-feel`](skills/design-instant-feel/SKILL.md) | No spinners on common actions, optimistic updates, preloading on intent, latency budgets | Automatic |
+| [`design-derived-themes`](skills/design-derived-themes/SKILL.md) | Derive every color token from three inputs: accent, background, contrast | Automatic |
+| [`design-agent-surfaces`](skills/design-agent-surfaces/SKILL.md) | UI for AI agents in a product: sessions, status, accept/undo, reviewing generated work | Automatic |
+| [`design-color-on-color`](skills/design-color-on-color/SKILL.md) | Shade a known background color instead of mixing in black or white | Automatic |
+| [`design-tooltips`](skills/design-tooltips/SKILL.md) | Which controls get tooltips, label vs detail delays, the warm group, state vs intent icons | Automatic |
+| [`design-menus-and-pickers`](skills/design-menus-and-pickers/SKILL.md) | Menus opening from their trigger, safe triangles, keyboard-first pickers that don't reorder | Automatic |
+| [`design-purposeful-motion`](skills/design-purposeful-motion/SKILL.md) | Animate only when motion answers a question; keep the rest still | Automatic |
+
+"On demand" skills are marked `disable-model-invocation: true` so they don't bloat every request: invoke them explicitly (e.g. as a slash command) or let the core skill point to them. "Automatic" skills load when the agent sees a matching task.
 
 ## Installation
 
+Skills share a prefix per group (`rails-*`, `37signals-*` plus `dhh`, `design-*`), so you can install one group at a time.
+
 ### Claude Code
 
-Copy the skills you want into your personal or project skills directory:
-
 ```bash
-git clone https://github.com/marckohlbrugge/37signals-skills.git
+git clone https://github.com/marckohlbrugge/skills.git marc-skills
 
-# Personal (all projects)
-cp -R 37signals-skills/skills/* ~/.claude/skills/
+# Everything, for all projects
+cp -R marc-skills/skills/* ~/.claude/skills/
 
-# Or per-project
-cp -R 37signals-skills/skills/* your-app/.claude/skills/
+# Or one group
+cp -R marc-skills/skills/design-* ~/.claude/skills/
+cp -R marc-skills/skills/rails-* marc-skills/skills/37signals-* marc-skills/skills/dhh ~/.claude/skills/
+
+# Or per project
+cp -R marc-skills/skills/rails-* your-app/.claude/skills/
 ```
-
-Then ask for a review with `/dhh`, or just write Rails code — the core skill activates automatically.
 
 ### Cursor
 
 ```bash
-# Per-project
-cp -R 37signals-skills/skills/* your-app/.cursor/skills/
+cp -R marc-skills/skills/rails-* your-app/.cursor/skills/
 ```
 
 ### Codex
 
-Copy the skills into your global Codex skills directory:
-
 ```bash
-git clone https://github.com/marckohlbrugge/37signals-skills.git
 mkdir -p ~/.agents/skills
-cp -R 37signals-skills/skills/* ~/.agents/skills/
+cp -R marc-skills/skills/* ~/.agents/skills/
 ```
 
 Codex can invoke skills explicitly with `$skill-name` (for example, `$dhh`) or automatically when a task matches the skill description. Restart Codex if the new skills do not appear.
@@ -67,21 +93,22 @@ Each skill is a plain `SKILL.md` with YAML frontmatter ([Agent Skills format](ht
 Clone the repo somewhere permanent and symlink instead of copying:
 
 ```bash
-ln -s "$(pwd)/37signals-skills/skills/"* ~/.claude/skills/
+ln -s "$(pwd)/marc-skills/skills/"* ~/.claude/skills/
 ```
 
-For Codex:
+Then `git pull` to get updates. Symlinks only cover the skills that existed when you ran `ln`, so run it again after pulling to pick up new ones.
+
+### Upgrading from 37signals-skills
+
+Existing skill names haven't changed, so copies and symlinks keep working. What changed: the opinionated half of `rails-best-practices-core` moved to `37signals-style`, and the Minitest/fixtures rules in `rails-testing` moved to `37signals-testing`. To keep the old behavior, install those two as well:
 
 ```bash
-mkdir -p ~/.agents/skills
-ln -s "$(pwd)/37signals-skills/skills/"* ~/.agents/skills/
+cp -R marc-skills/skills/37signals-* ~/.claude/skills/
 ```
 
-Then `git pull` to get updates.
+## The 37signals Guide
 
-## The Guide
-
-The skills are distilled from a longer-form reference covering ~35 topics, kept in [`guide/`](guide/). It was extracted from analyzing 265 pull requests in 37signals' Fizzy codebase — not just the final code, but the reviews, trade-offs, and iterations that led to it.
+The Rails and 37signals skills are distilled from a longer-form reference covering ~35 topics, kept in [`guide/`](guide/). It was extracted from analyzing 265 pull requests in 37signals' Fizzy codebase — not just the final code, but the reviews, trade-offs, and iterations that led to it.
 
 **Core Rails:** [Routing](guide/routing.md) · [Controllers](guide/controllers.md) · [Models](guide/models.md) · [Views](guide/views.md)
 
@@ -112,12 +139,13 @@ The skills are distilled from a longer-form reference covering ~35 topics, kept 
 
 ## Important Caveats
 
-**LLM-Generated Content**: This guide and these skills were largely produced by an LLM (Claude) analyzing source code, PR descriptions, and code snippets. There may be hallucinations or inaccuracies. Take everything with a grain of salt and verify against actual implementations.
+**LLM-Generated Content**: The guide and the Rails skills were largely produced by an LLM (Claude) analyzing source code, PR descriptions, and code snippets. There may be hallucinations or inaccuracies. Take everything with a grain of salt and verify against actual implementations.
 
 **Code License**: Code examples extracted from Fizzy are licensed under the [O'Saasy License](https://osaasy.dev). Please review that license before using code snippets in your projects.
 
 ## Acknowledgements
 
+- **[Linear](https://linear.app)**'s design team, whose talks on how they build Linear inspired the `design-*` skills
 - **[37signals](https://37signals.com)** for open-sourcing their codebases and giving the community a window into how they build software
 - **[Rob Zolkos](https://www.zolkos.com/2025/12/10/fizzys-pull-requests)** for his work identifying and cataloging the most educational PRs
 - **[Claude Code](https://claude.com/claude-code)** for creating this guide through iterative deep-dive research sessions
@@ -134,7 +162,7 @@ The skills are distilled from a longer-form reference covering ~35 topics, kept 
 
 ## Disclaimer
 
-This is an unofficial project created by analyzing publicly available code and discussions. It is not affiliated with or endorsed by 37signals.
+This is an unofficial project, not affiliated with or endorsed by 37signals or Linear. The 37signals material was created by analyzing their publicly available code and discussions.
 
 ## License
 
