@@ -61,6 +61,10 @@ p code, li code, td code { background: var(--code-bg); padding: 0.1em 0.35em; bo
 .wordmark { font-size: clamp(40px, 9vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin: 0 0 20px; }
 .wordmark span { color: var(--text-3); }
 .lede { color: var(--text-2); font-size: 16px; max-width: 60ch; margin: 0; text-wrap: pretty; }
+.byline { display: flex; align-items: center; gap: 10px; margin: 20px 0 0; font-size: 14px; color: var(--text-2); }
+.avatar { width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0; box-shadow: 0 0 0 1px var(--line); }
+.byline a { color: var(--text); }
+.byline-handle { color: var(--text-3); margin-left: 4px; }
 
 /* Labels: small caps-ish section names in the left column */
 .label { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin: 0; }
