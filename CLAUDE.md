@@ -4,25 +4,40 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Purpose
 
-This repository packages 37signals' Rails patterns in two forms:
+Marc Köhlbrugge's agent skills, in groups: general Rails, 37signals-style Rails, product design, and workflow. It began as a 37signals-only repo, which is why the 37signals guide lives here too.
 
 - `skills/` - Installable agent skills (one folder per skill, each containing a `SKILL.md` with YAML frontmatter). These are the primary deliverable.
-- `guide/` - Long-form markdown reference extracted from analyzing 37signals' Fizzy and Campfire codebases and their pull requests.
+- `guides/37signals/` - Long-form markdown reference extracted from analyzing 37signals' Fizzy and Campfire codebases and their pull requests.
 
 There is no application code, build system, or tests.
 
 ## Structure
 
-- `README.md` - Main entry point: skill catalog, installation instructions, guide table of contents
+- `README.md` - Main entry point: skill catalog per group, installation instructions, guide table of contents
 - `skills/<name>/SKILL.md` - Agent skills; frontmatter has `name`, `description`, and optionally `disable-model-invocation`
-- `guide/*.md` - Topic reference files (e.g. `guide/controllers.md`, `guide/models.md`)
+- `guides/37signals/README.md` - Guide index, caveats and further reading
+- `guides/37signals/*.md` - 37signals topic reference files (e.g. `guides/37signals/controllers.md`, `guides/37signals/models.md`)
+
+## Skill Groups
+
+The folder stays flat (existing installs copy or symlink `skills/*`); groups are name prefixes:
+
+- `rails-*` - Rails practice most Rails developers would accept. No house opinions here.
+- `37signals-*` and `dhh` - How 37signals writes Rails, including the parts others disagree with (no service objects, Minitest + fixtures only, no auth gems). Keep these clearly attributed and sourced from their public code and writing.
+- `design-*` - Product and interface design judgment. Each says whether it's foundational (upfront) or polish (later pass).
+- `pr-*` - Workflow: how agents hand work back in pull requests. Keep them free of any one person's setup (bot accounts, private tools, specific trackers beyond optional examples).
+
+When a rule could go either way, ask: would a typical Rails team on RSpec + Pundit + service objects object to it? If yes, it belongs in `37signals-*`.
+
+Never rename an existing skill: installs and slash commands depend on the name.
 
 ## Content Guidelines
 
 When editing or adding content:
-- Focus on transferable patterns, not Fizzy-specific business logic
+- Focus on transferable patterns, not app-specific business logic
 - Keep skills terse and rule-based; they are loaded into agent context, so every line must earn its place
-- When a pattern is added to a skill, check whether the corresponding `guide/` topic file needs it too (and vice versa)
+- Only reference skills that exist in this repo
+- When a pattern is added to a Rails or 37signals skill, check whether the corresponding `guides/37signals/` topic file needs it too (and vice versa)
 - Include code examples licensed under the O'Saasy License
 - Link PR references to actual GitHub PRs when available
 - Maintain the existing markdown structure and style

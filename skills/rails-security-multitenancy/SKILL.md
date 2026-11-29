@@ -19,6 +19,8 @@ Use for security-sensitive Rails work and tenant-boundary reviews. Patterns from
 
 ## Tenancy Architecture (path-based, Fizzy-style)
 
+One proven setup, not the only one (subdomains or a tenant gem work too). The identity/user split and scoped lookups below apply whichever you pick.
+
 - Middleware extracts the account prefix from `PATH_INFO` into `SCRIPT_NAME`, loads the account, and wraps the request in `Current.with_account(account)`. URL helpers stay tenant-correct automatically (including ActiveStorage and webhook payload URLs via `script_name:`).
 - **Three-layer auth: Identity → Session → account-scoped User.** Sessions attach to an `Identity`; each request resolves `Current.user = identity.users.find_by(account: Current.account)`. A valid session in account A can never act in account B. Apply the same resolution in ActionCable `Connection#connect`.
 - `Current` setters cascade: assigning `session` resolves `identity`, assigning `identity` resolves `user` for the current account.
@@ -78,9 +80,10 @@ For webhooks, push endpoints, unfurling — any user-influenced URL:
 
 ## Authorization Defaults
 
-- Predicate methods on models (`card.editable_by?(user)`, `user.can_administer_board?(board)`); controllers check and `head :forbidden`.
+- Keep permission rules in one place (model predicates like `card.editable_by?(user)`, or policy objects); controllers check and `head :forbidden`.
 - Declarative controller macros (`allow_unauthenticated_access`, `ensure_can_administer`) over scattered conditionals.
 - Centralize shared guard logic in small concerns.
+- 37signals skips authorization gems entirely; see `37signals-style`.
 
 ## Abuse Response
 
