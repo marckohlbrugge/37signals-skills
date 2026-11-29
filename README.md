@@ -147,8 +147,10 @@ The Rails and 37signals skills are distilled from a longer-form reference coveri
 
 ## Acknowledgements
 
-- **[Linear](https://linear.app)**'s design team, whose talks on how they build Linear inspired the `design-*` skills
-- **[37signals](https://37signals.com)** for open-sourcing their codebases and giving the community a window into how they build software
+Most of what's in here started with someone else being generous enough to show how they work. I took those ideas, tried them in my own products, and tweaked, trimmed and sometimes changed them until they fit. The good parts are theirs; any mistakes or odd choices in the adaptation are mine. Thank you, in particular:
+
+- **[37signals](https://37signals.com)** for open-sourcing Campfire and Fizzy, PR reviews and all, and for decades of writing openly about how they build software. The Rails and 37signals skills and the guide come from that.
+- **[Linear](https://linear.app)**'s design team for talking so openly about how they design and build Linear. The `design-*` skills draw on those lessons.
 - **[Rob Zolkos](https://www.zolkos.com/2025/12/10/fizzys-pull-requests)** for his work identifying and cataloging the most educational PRs
 - **[Claude Code](https://claude.com/claude-code)** for creating this guide through iterative deep-dive research sessions
 
