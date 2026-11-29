@@ -11,17 +11,17 @@
   <div class="install-body">
     <div class="command">
       <code>npx skills add <%= repo %> --skill <%= skill.name %></code>
-      <button class="copy" type="button" data-copy="npx skills add <%= repo %> --skill <%= skill.name %>">Copy</button>
+      <button class="copy" type="button" aria-live="polite" data-copy="npx skills add <%= repo %> --skill <%= skill.name %>">Copy</button>
     </div>
     <p class="note">Or tell your agent:</p>
     <div class="command">
       <code>Install the skill at <%= site_url %>/<%= skill.name %>.md</code>
-      <button class="copy" type="button" data-copy="Install the skill at <%= site_url %>/<%= skill.name %>.md">Copy</button>
+      <button class="copy" type="button" aria-live="polite" data-copy="Install the skill at <%= site_url %>/<%= skill.name %>.md">Copy</button>
     </div>
     <p class="note">Or by hand, for Claude Code:</p>
     <div class="command">
       <code>mkdir -p ~/.claude/skills/<%= skill.name %> && curl -fsSL <%= site_url %>/<%= skill.name %>.md -o ~/.claude/skills/<%= skill.name %>/SKILL.md</code>
-      <button class="copy" type="button" data-copy="mkdir -p ~/.claude/skills/<%= skill.name %> && curl -fsSL <%= site_url %>/<%= skill.name %>.md -o ~/.claude/skills/<%= skill.name %>/SKILL.md">Copy</button>
+      <button class="copy" type="button" aria-live="polite" data-copy="mkdir -p ~/.claude/skills/<%= skill.name %> && curl -fsSL <%= site_url %>/<%= skill.name %>.md -o ~/.claude/skills/<%= skill.name %>/SKILL.md">Copy</button>
     </div>
   </div>
 </section>
