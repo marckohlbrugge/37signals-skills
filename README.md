@@ -59,6 +59,15 @@ How I like agents to hand work back to me.
 
 ## Installation
 
+The quickest way, for Claude Code, Cursor, Codex and other agents:
+
+```bash
+npx skills add marckohlbrugge/skills                         # pick from the list
+npx skills add marckohlbrugge/skills --skill pr-screenshots  # one skill
+```
+
+Every skill also has a page on [marc.md](https://marc.md) with a one-line install. Or copy the files yourself:
+
 Skills share a prefix per group (`rails-*`, `37signals-*` plus `dhh`, `design-*`, `pr-*`), so you can install one group at a time.
 
 ### Claude Code
