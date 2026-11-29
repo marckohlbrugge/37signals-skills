@@ -4,8 +4,13 @@ document.addEventListener("click", async (event) => {
   try {
     await navigator.clipboard.writeText(button.dataset.copy)
     button.textContent = "Copied"
-    setTimeout(() => (button.textContent = "Copy"), 1500)
+    button.dataset.copied = ""
   } catch {
     button.textContent = "Press ⌘C"
   }
+  clearTimeout(button.resetTimer)
+  button.resetTimer = setTimeout(() => {
+    button.textContent = "Copy"
+    delete button.dataset.copied
+  }, 1500)
 })

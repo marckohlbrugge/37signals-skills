@@ -60,7 +60,7 @@ def parse_skill(path, summaries)
     description:,
     summary: summaries.fetch(name) { description.sub(/\A(Foundational|Polish):[^.]*\.\s*/, "")[/\A[^.]+\./] },
     body: body.strip,
-    invocation: name == "dhh" ? "/dhh" : (meta["disable-model-invocation"] ? "On demand" : "Automatic"),
+    invocation: meta["disable-model-invocation"] ? "Run as /#{name}" : "Loads automatically when relevant",
     phase:,
     group: GROUPS.find { |g| g[:match].match?(name) } || raise("No group for #{name}"),
     source: raw
