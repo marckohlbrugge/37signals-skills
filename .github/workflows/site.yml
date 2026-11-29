@@ -3,6 +3,8 @@ name: Site
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,6 +32,8 @@ jobs:
           bundler-cache: true
           working-directory: site
       - run: bundle exec ruby build.rb
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

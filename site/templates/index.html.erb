@@ -1,38 +1,24 @@
-<header class="masthead">
-  <h1 class="wordmark">marc<span>.md</span></h1>
-  <p class="lede">The skills I give my coding agents. Rails, design, and how they hand work back. I use them in my own products and change them as I learn. Take what you want.</p>
+<header>
+  <h1 class="intro-name"><a href="/" aria-label="Homepage">marc<span class="mark">.md</span></a></h1>
+  <p class="intro-lede">Agent skills I use to build my products, for <strong>Rails</strong>, <strong>design</strong> and <strong>pull requests</strong>. I change them as I learn. Take what you want.</p>
 </header>
 
-<section class="install" aria-labelledby="install">
-  <h2 id="install" class="label">Install</h2>
-  <div class="install-body">
-    <div class="command">
-      <code>npx skills add <%= repo %></code>
-      <button class="copy" type="button" data-copy="npx skills add <%= repo %>">Copy</button>
-    </div>
-    <p class="note">Pick the skills you want from the list. Works with Claude Code, Cursor, Codex and other agents that read <code>SKILL.md</code>. Add <code>-g</code> to install for all projects. Each skill below has a one-line install too.</p>
+<section class="section" aria-labelledby="install">
+  <h2 id="install" class="section-label">Install</h2>
+  <div class="command">
+    <code>npx skills add <%= repo %></code>
+    <button class="copy" type="button" data-copy="npx skills add <%= repo %>">Copy</button>
   </div>
+  <p class="install-note">Pick the skills you want. Works with Claude Code, Cursor, Codex and other agents. Add <code>-g</code> to install for all projects.</p>
 </section>
 
-<nav class="toc" aria-label="Groups">
-  <% grouped.each do |group, list| -%>
-  <a href="#<%= group[:key] %>"><%= h group[:title] %> <span><%= list.size %></span></a>
-  <% end -%>
-</nav>
-
 <% grouped.each do |group, list| -%>
-<section class="group" id="<%= group[:key] %>" aria-labelledby="<%= group[:key] %>-title">
-  <div class="group-head">
-    <h2 id="<%= group[:key] %>-title" class="label"><%= h group[:title] %></h2>
-    <p><%= h group[:blurb] %></p>
-  </div>
-  <ul class="skills">
+<section class="section" id="<%= group[:key] %>" aria-labelledby="<%= group[:key] %>-title">
+  <h2 id="<%= group[:key] %>-title" class="section-label"><%= h group[:title] %></h2>
+  <% if group[:note] %><p class="section-note"><%= h group[:note] %></p><% end %>
+  <ul class="rows" role="list">
     <% list.each do |skill| -%>
-    <li>
-      <a class="skill-name" href="/<%= skill.name %>"><%= skill.name %></a>
-      <p class="skill-summary"><%= inline skill.summary %></p>
-      <p class="skill-meta"><%= skill.invocation %><% if skill.phase %> · <%= skill.phase.downcase %><% end %></p>
-    </li>
+    <li class="row"><a href="/<%= skill.name %>"><span class="row-name"><%= skill.name %></span> <span class="row-summary"><%= inline skill.summary %></span></a></li>
     <% end -%>
   </ul>
 </section>

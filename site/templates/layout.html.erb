@@ -10,22 +10,47 @@
   <meta property="og:description" content="<%= h description %>">
   <meta property="og:url" content="<%= canonical %>">
   <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#efefee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <script src="/copy.js" defer></script>
 </head>
 <body>
-  <div class="page">
-    <%= body %>
-    <footer class="footer">
+  <div class="strip">
+    <div class="column strip-inner">
+      <a class="strip-repo" href="https://github.com/<%= repo %>">
+        <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        <span><%= repo %></span>
+      </a>
+      <a class="star-pill" href="https://github.com/<%= repo %>">
+        <svg class="star-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.75a.75.75 0 0 1 .692.462l1.41 3.393 3.664.293a.75.75 0 0 1 .428 1.317l-2.791 2.39.853 3.575a.75.75 0 0 1-1.12.814L7.998 12.08l-3.135 1.915a.75.75 0 0 1-1.12-.814l.852-3.574-2.79-2.39a.75.75 0 0 1 .427-1.318l3.663-.293 1.41-3.393A.75.75 0 0 1 8 1.75Z" clip-rule="evenodd"/></svg>
+        <% if stars -%>
+        <span class="star-count"><%= stars %></span>
+        <span class="star-divider" aria-hidden="true"></span>
+        <% end -%>
+        <span>Star</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <main class="column">
+      <%= body %>
+    </main>
+
+    <div class="column">
       <% promos.each do |promo| -%>
       <a class="promo" href="<%= promo[:url] %>"><strong><%= h promo[:title] %></strong> <%= h promo[:text] %></a>
       <% end -%>
-      <p>Made by Marc Köhlbrugge. Source and issues on <a href="https://github.com/<%= repo %>">GitHub</a>. Free to use (MIT).</p>
-    </footer>
+      <footer class="footer">
+        <span>Made by <a href="https://marc.io">Marc Köhlbrugge</a></span>
+        <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/<%= repo %>/issues">Suggest a skill</a></span>
+      </footer>
+    </div>
   </div>
 </body>
 </html>
