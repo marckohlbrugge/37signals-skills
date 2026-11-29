@@ -45,11 +45,19 @@ Product design judgment for building interfaces, many lessons drawn from how Lin
 | [`design-menus-and-pickers`](skills/design-menus-and-pickers/SKILL.md) | Menus opening from their trigger, safe triangles, keyboard-first pickers that don't reorder | Automatic |
 | [`design-purposeful-motion`](skills/design-purposeful-motion/SKILL.md) | Animate only when motion answers a question; keep the rest still | Automatic |
 
+### Workflow
+
+How I like agents to hand work back to me.
+
+| Skill | What it covers | Invocation |
+|---|---|---|
+| [`show-screenshots`](skills/show-screenshots/SKILL.md) | Before/after screenshots of UI changes in the PR description, cropped and captioned, so reviewers don't have to run the app | Automatic |
+
 "On demand" skills are marked `disable-model-invocation: true` so they don't bloat every request: invoke them explicitly (e.g. as a slash command) or let the core skill point to them. "Automatic" skills load when the agent sees a matching task.
 
 ## Installation
 
-Skills share a prefix per group (`rails-*`, `37signals-*` plus `dhh`, `design-*`), so you can install one group at a time.
+Skills share a prefix per group (`rails-*`, `37signals-*` plus `dhh`, `design-*`), so you can install one group at a time. Workflow skills are installed by name.
 
 ### Claude Code
 

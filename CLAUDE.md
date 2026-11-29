@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Purpose
 
-Marc Köhlbrugge's agent skills, in groups: general Rails, 37signals-style Rails, and product design. It began as a 37signals-only repo, which is why the 37signals guide lives here too.
+Marc Köhlbrugge's agent skills, in groups: general Rails, 37signals-style Rails, product design, and workflow. It began as a 37signals-only repo, which is why the 37signals guide lives here too.
 
 - `skills/` - Installable agent skills (one folder per skill, each containing a `SKILL.md` with YAML frontmatter). These are the primary deliverable.
 - `guides/37signals/` - Long-form markdown reference extracted from analyzing 37signals' Fizzy and Campfire codebases and their pull requests.
@@ -25,6 +25,7 @@ The folder stays flat (existing installs copy or symlink `skills/*`); groups are
 - `rails-*` - Rails practice most Rails developers would accept. No house opinions here.
 - `37signals-*` and `dhh` - How 37signals writes Rails, including the parts others disagree with (no service objects, Minitest + fixtures only, no auth gems). Keep these clearly attributed and sourced from their public code and writing.
 - `design-*` - Product and interface design judgment. Each says whether it's foundational (upfront) or polish (later pass).
+- Workflow skills (no prefix, e.g. `show-screenshots`) - How agents hand work back: PRs, reviews. Keep them free of any one person's setup (bot accounts, private tools, specific trackers beyond optional examples).
 
 When a rule could go either way, ask: would a typical Rails team on RSpec + Pundit + service objects object to it? If yes, it belongs in `37signals-*`.
 
