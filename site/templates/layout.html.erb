@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= h title %></title>
+  <meta name="description" content="<%= h description %>">
+  <link rel="canonical" href="<%= canonical %>">
+  <meta property="og:title" content="<%= h title %>">
+  <meta property="og:description" content="<%= h description %>">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <%= body %>
+    <footer class="footer">
+      <% promos.each do |promo| -%>
+      <a class="promo" href="<%= promo[:url] %>"><strong><%= h promo[:title] %></strong> <%= h promo[:text] %></a>
+      <% end -%>
+      <p>Made by Marc Köhlbrugge. Source and issues on <a href="https://github.com/<%= repo %>">GitHub</a>. Free to use (MIT).</p>
+    </footer>
+  </div>
+</body>
+</html>

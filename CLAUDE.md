@@ -9,7 +9,7 @@ Marc Köhlbrugge's agent skills, in groups: general Rails, 37signals-style Rails
 - `skills/` - Installable agent skills (one folder per skill, each containing a `SKILL.md` with YAML frontmatter). These are the primary deliverable.
 - `guides/37signals/` - Long-form markdown reference extracted from analyzing 37signals' Fizzy and Campfire codebases and their pull requests.
 
-There is no application code, build system, or tests.
+- `site/` - The marc.md website, generated from `skills/*/SKILL.md` and the README's skill tables by `site/build.rb` (`cd site && bundle exec ruby build.rb`, output in `_site/`). GitHub Actions builds and deploys it to GitHub Pages on every push to `main`. A skill's short summary on the site comes from its README table row, so keep that row up to date.
 
 ## Structure
 
