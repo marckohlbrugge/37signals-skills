@@ -106,7 +106,7 @@ cp -R marc-skills/skills/37signals-* ~/.claude/skills/
 
 ## Reference Guide
 
-[`guide/`](guide/) holds a long-form reference on how 37signals builds Rails apps (~35 topics, from 265 Fizzy pull requests). The Rails and 37signals skills are distilled from it; read it when you want the reasoning and examples behind a rule.
+[`guides/37signals/`](guides/37signals/) holds a long-form reference on how 37signals builds Rails apps (~35 topics, from 265 Fizzy pull requests). The Rails and 37signals skills are distilled from it; read it when you want the reasoning and examples behind a rule.
 
 ## Caveats
 
