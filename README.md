@@ -4,6 +4,8 @@ Agent skills for Claude Code, Cursor, Codex and other agents: Rails, the 37signa
 
 This repo started as **37signals-skills**: skills and a reference guide that teach AI coding assistants to write Rails the way 37signals does, extracted from Fizzy, Campfire, and 100+ of DHH's code reviews. That's all still here. It now also holds more general Rails skills and design skills. Install only the groups you want.
 
+These are the skills I use in my own products, so this repo changes as my work does. I add, rewrite and remove skills over time, and the advice reflects what has held up in practice for me rather than a neutral survey of options. Pin a commit if you need things to stay put.
+
 > **Unofficial.** The 37signals skills and guide are a community project based on 37signals' public code and discussions, not affiliated with or endorsed by 37signals.
 
 ## The Skills
@@ -159,6 +161,13 @@ The Rails and 37signals skills are distilled from a longer-form reference coveri
 - [Read The Friendly Source Code](https://beautifulruby.com/code/fizzy) - Beautiful Ruby code review covering architecture and security observations
 - [Writebook by ONCE](https://igor.works/blog/writebook-by-once) - Code walkthrough of another 37signals open-source project
 - [On Writing Software Well](https://www.youtube.com/playlist?list=PL9wALaIpe0Py6E_oHCgTrD6FvFETwJLlx) - DHH's screencast series on software development practices
+
+## Contributing
+
+This is an opinionated collection of the skills I use myself, so I'm not accepting pull requests that add new skills or change the advice in existing ones.
+
+- **Fixes are welcome:** typos, broken links, wrong code examples, factual errors about 37signals' code. Open a pull request.
+- **Suggestions are welcome as [issues](https://github.com/marckohlbrugge/skills/issues):** a new skill, a rule you think is wrong, a pattern I'm missing. I try suggestions on my own projects first and only add what works there, so it may take a while, and some won't make it in.
 
 ## Disclaimer
 
