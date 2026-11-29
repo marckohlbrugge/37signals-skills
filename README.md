@@ -36,10 +36,12 @@ Product design judgment for building interfaces, many lessons drawn from how Lin
 
 | Skill | What it covers | Invocation |
 |---|---|---|
+| [`design-challenge-request`](skills/design-challenge-request/SKILL.md) | Before designing a request: restate the problem, find the need, argue against building it | Automatic |
 | [`design-product-opinions`](skills/design-product-opinions/SKILL.md) | Encode an opinion about how the product should be used: friction as steering, input sizes, tone | Automatic |
 | [`design-instant-feel`](skills/design-instant-feel/SKILL.md) | No spinners on common actions, optimistic updates, preloading on intent, latency budgets | Automatic |
 | [`design-derived-themes`](skills/design-derived-themes/SKILL.md) | Derive every color token from three inputs: accent, background, contrast | Automatic |
 | [`design-agent-surfaces`](skills/design-agent-surfaces/SKILL.md) | UI for AI agents in a product: sessions, status, accept/undo, reviewing generated work | Automatic |
+| [`design-quiet-chrome`](skills/design-quiet-chrome/SKILL.md) | Keep sidebar, tabs, headers and icons quieter than the content | Automatic |
 | [`design-color-on-color`](skills/design-color-on-color/SKILL.md) | Shade a known background color instead of mixing in black or white | Automatic |
 | [`design-tooltips`](skills/design-tooltips/SKILL.md) | Which controls get tooltips, label vs detail delays, the warm group, state vs intent icons | Automatic |
 | [`design-menus-and-pickers`](skills/design-menus-and-pickers/SKILL.md) | Menus opening from their trigger, safe triangles, keyboard-first pickers that don't reorder | Automatic |
@@ -51,13 +53,13 @@ How I like agents to hand work back to me.
 
 | Skill | What it covers | Invocation |
 |---|---|---|
-| [`show-screenshots`](skills/show-screenshots/SKILL.md) | Before/after screenshots of UI changes in the PR description, cropped and captioned, so reviewers don't have to run the app | Automatic |
+| [`pr-screenshots`](skills/pr-screenshots/SKILL.md) | Before/after screenshots of UI changes in the PR description, cropped and captioned, so reviewers don't have to run the app | Automatic |
 
 "On demand" skills are marked `disable-model-invocation: true` so they don't bloat every request: invoke them explicitly (e.g. as a slash command) or let the core skill point to them. "Automatic" skills load when the agent sees a matching task.
 
 ## Installation
 
-Skills share a prefix per group (`rails-*`, `37signals-*` plus `dhh`, `design-*`), so you can install one group at a time. Workflow skills are installed by name.
+Skills share a prefix per group (`rails-*`, `37signals-*` plus `dhh`, `design-*`, `pr-*`), so you can install one group at a time.
 
 ### Claude Code
 

@@ -25,7 +25,7 @@ The folder stays flat (existing installs copy or symlink `skills/*`); groups are
 - `rails-*` - Rails practice most Rails developers would accept. No house opinions here.
 - `37signals-*` and `dhh` - How 37signals writes Rails, including the parts others disagree with (no service objects, Minitest + fixtures only, no auth gems). Keep these clearly attributed and sourced from their public code and writing.
 - `design-*` - Product and interface design judgment. Each says whether it's foundational (upfront) or polish (later pass).
-- Workflow skills (no prefix, e.g. `show-screenshots`) - How agents hand work back: PRs, reviews. Keep them free of any one person's setup (bot accounts, private tools, specific trackers beyond optional examples).
+- `pr-*` - Workflow: how agents hand work back in pull requests. Keep them free of any one person's setup (bot accounts, private tools, specific trackers beyond optional examples).
 
 When a rule could go either way, ask: would a typical Rails team on RSpec + Pundit + service objects object to it? If yes, it belongs in `37signals-*`.
 

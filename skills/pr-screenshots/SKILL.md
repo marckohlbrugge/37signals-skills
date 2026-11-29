@@ -1,5 +1,5 @@
 ---
-name: show-screenshots
+name: pr-screenshots
 description: >-
   Put screenshots of a visible change, before and after, in the pull request
   (and on the issue), so reviewers can see it without running the app. Use
