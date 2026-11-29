@@ -1,6 +1,6 @@
 # Skills
 
-Agent skills for Claude Code, Cursor, Codex and other agents, covering Rails and product design. Install only the groups you want.
+Agent skills for Claude Code, Cursor, Codex and other agents, covering Rails, product design, and how agents hand work back. Install only the groups you want.
 
 These are the skills I use in my own products, so this repo changes as my work does. I add, rewrite and remove skills over time, and the advice reflects what has held up in practice for me rather than a neutral survey of options. Pin a commit if you need things to stay put.
 
