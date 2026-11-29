@@ -15,6 +15,7 @@ There is no application code, build system, or tests.
 
 - `README.md` - Main entry point: skill catalog per group, installation instructions, guide table of contents
 - `skills/<name>/SKILL.md` - Agent skills; frontmatter has `name`, `description`, and optionally `disable-model-invocation`
+- `guide/README.md` - Guide index, caveats and further reading
 - `guide/*.md` - 37signals topic reference files (e.g. `guide/controllers.md`, `guide/models.md`)
 
 ## Skill Groups
