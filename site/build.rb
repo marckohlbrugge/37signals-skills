@@ -20,7 +20,9 @@ GROUPS = [
   { key: "design", title: "Design", match: /\Adesign-/,
     blurb: "Product and interface judgment, much of it learned from how Linear's design team works." },
   { key: "workflow", title: "Workflow", match: /\Apr-/,
-    blurb: "How I like agents to hand work back to me." }
+    blurb: "How I like agents to hand work back to me." },
+  { key: "x", title: "X", match: /\Asearch-x\z/,
+    blurb: "Read a post or a profile, and search X. x.com blocks ordinary fetches." }
 ]
 
 # Promotions shown in the footer. Empty means none.
@@ -105,7 +107,7 @@ FileUtils.cp_r(File.join(__dir__, "public", "."), OUT)
 
 write "index.html", page(
   title: "marc.md · Agent skills by Marc Köhlbrugge",
-  description: "The skills I give my coding agents: Rails, 37signals-style Rails, product design, and pull requests. Free to install.",
+  description: "The skills I give my coding agents: Rails, 37signals-style Rails, product design, pull requests, and X. Free to install.",
   path: "/",
   body: render("index", grouped:, count: skills.size)
 )

@@ -55,6 +55,14 @@ How I like agents to hand work back to me.
 |---|---|---|
 | [`pr-screenshots`](skills/pr-screenshots/SKILL.md) | Before/after screenshots of UI changes in the PR description, cropped and captioned, so reviewers don't have to run the app | Automatic |
 
+### X
+
+Read a post or a profile, and search X. x.com blocks ordinary fetches.
+
+| Skill | What it covers | Invocation |
+|---|---|---|
+| [`search-x`](skills/search-x/SKILL.md) | One post or profile via the public FixTweet API, and search, accounts, and threads through the Grok CLI | Automatic |
+
 "On demand" skills are marked `disable-model-invocation: true` so they don't bloat every request: invoke them explicitly (e.g. as a slash command) or let the core skill point to them. "Automatic" skills load when the agent sees a matching task.
 
 ## Installation
@@ -68,7 +76,7 @@ npx skills add marckohlbrugge/skills --skill pr-screenshots  # one skill
 
 Every skill also has a page on [marc.md](https://marc.md) with a one-line install. Or copy the files yourself:
 
-Skills share a prefix per group (`rails-*`, `37signals-*` plus `dhh`, `design-*`, `pr-*`), so you can install one group at a time.
+Skills share a prefix per group (`rails-*`, `37signals-*` plus `dhh`, `design-*`, `pr-*`, `search-x`), so you can install one group at a time.
 
 ### Claude Code
 
