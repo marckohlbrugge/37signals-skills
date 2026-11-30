@@ -6,10 +6,23 @@
   <title><%= h title %></title>
   <meta name="description" content="<%= h description %>">
   <link rel="canonical" href="<%= canonical %>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="marc.md">
   <meta property="og:title" content="<%= h title %>">
   <meta property="og:description" content="<%= h description %>">
   <meta property="og:url" content="<%= canonical %>">
+  <% if image -%>
+  <meta property="og:image" content="<%= image[:url] %>">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="<%= h image[:alt] %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="<%= image[:url] %>">
+  <% else -%>
   <meta name="twitter:card" content="summary">
+  <% end -%>
+  <meta name="twitter:title" content="<%= h title %>">
+  <meta name="twitter:description" content="<%= h description %>">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
